@@ -1,0 +1,12 @@
+
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ai-copilot-postgres
+    environment:
+      POSTGRES_DB: copilot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"

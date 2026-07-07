@@ -1,0 +1,40 @@
+spring:
+
+  application:
+    name: ai-copilot
+  datasource:
+    url: jdbc:postgresql://localhost:5432/copilot
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+management:
+    endpoints:
+      web:
+        exposure:
+          include: health,info
+
+server:
+  port: 8080
+
+# noinspection undefined
+app:
+  gemini:
+    api-key: ${GEMINI_API_KEY}
+
+# noinspection undefined
+copilot:
+  ingestion:
+    embedding:
+      enabled-extensions:
+        - java
+        - md
+        - properties
